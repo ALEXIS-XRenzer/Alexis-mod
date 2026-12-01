@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>กำลังโหลด Minecraft Mods</title>
+</head>
+<body>
+<script>
+(async () => {
+  const source = 'https://raw.githubusercontent.com/ALEXIS-XRenzer/Alexis-mod/4e293e080655c3b9e7c2bb93f8a89f35480da4ab/index.html';
+  try {
+    const response = await fetch(source, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`ไม่สามารถโหลดหน้าเว็บไซต์ได้ (${response.status})`);
+    const original = await response.text();
+    const branded = original.replace(
+      '<a class="brand" href="#/">ALEXIS <span>mod</span></a>',
+      '<a class="brand" href="#/">Minecraft Mods</a>'
+    );
+    document.open();
+    document.write(branded);
+    document.close();
+  } catch (error) {
+    document.body.textContent = error.message;
+  }
+})();
+</script>
+</body>
+</html>
